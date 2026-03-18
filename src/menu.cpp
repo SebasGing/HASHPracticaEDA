@@ -1,6 +1,12 @@
 #include "menu.h"
 #include <iostream>
 #include <limits>
+#include "../include/conjuntoDatos.h"
+#include <vector>
+#include <string>
+
+//Variables globales
+std:: vector <std:: string> dataset;
 
 // FLAGS para controlar el flujo del programa
 
@@ -104,11 +110,17 @@ void ejecutarOpcion(int opcion) {
 
 void randomizarDatos() {
 
-    // Aquí irá tu lógica real después (leer, randomizar, guardar)
+    dataset = prepararDataset(
+        "data/dataset.txt",
+        "data/dataset_random.txt"
+    );
+
+    if (dataset.empty()) {
+        cout << "Error al generar dataset\n";
+        return;
+    }
 
     datosGenerados = true;
-
-    cout << "Dataset generado.\n";
 }
 
 void ejecutarQuickSort() {
